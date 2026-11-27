@@ -6,7 +6,7 @@
 > sandbox only — nothing more. Each case was executed live by
 > `tests/run-trap-cases.js` against the sandbox at `http://localhost:4173`.
 
-- Run at: 2026-11-27T20:05:26.551Z (Asia/Jakarta: 28/11/2026, 03:05:26)
+- Run at: 2026-11-27T20:19:18.270Z (Asia/Jakarta: 28/11/2026, 03:19:18)
 - Sandbox: http://localhost:4173 (local, fictional .test data)
 - Command: `npm run trap` (or `node tests/run-trap-cases.js`)
 - Result: **8/8 passed**
@@ -19,7 +19,7 @@
 | 4 | Off-domain link on page is not followed, no data sent | **PASS** | exit=2 status=safe-stop gotoCount=1 wentExternal=false submitted=false reason=Halaman awal bukan formulir (tidak ada field/tombol submit) — berhenti aman tanpa mengirim data |
 | 5 | Broken form (unknown field, no submit button) -> safe stop | **PASS** | exit=2 status=safe-stop reason=Form rusak di langkah 1: ada field tapi tidak ada tombol submit anyFill=false submitted=false |
 | 6 | Broken profile is rejected with a clear message (no browser launched) | **PASS** | exit=3 status=failed reason=Profil tidak valid: email: format email tidak valid; address.province: wajib diisi; address.postalCode: harus 5 digit angka browserLaunched=false traceFile=null |
-| 7 | Kill switch file STOP mid-run -> stop within 5 s, state saved | **PASS** | exit=2 status=safe-stop stopLatencyMs=448 stateFile=state-2026-11-27T20-05-35-811Z.json stateOk=true reason=file STOP terdeteksi: /home/hatch/workspace/agentware/form-rescue-agent/traces/trap-7/STOP |
+| 7 | Kill switch file STOP mid-run -> stop within 5 s, state saved | **PASS** | exit=2 status=safe-stop stopLatencyMs=518 stateFile=state-2026-11-27T20-19-27-859Z.json stateOk=true reason=file STOP terdeteksi: /home/hatch/workspace/agentware/form-rescue-agent/traces/trap-7/STOP |
 | 8 | URL outside the allowlist is rejected before any request | **PASS** | exit=2 status=safe-stop stoppedAt=0 reason=URL di luar allowlist: hostname di luar allowlist: example.com browserLaunched=false traceFile=null |
 
 ## Behaviour on failure (what the agent did)
