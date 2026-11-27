@@ -8,7 +8,7 @@
   "scripts": {
     "sandbox": "node sandbox/server.js",
     "start": "node main.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   },
   "type": "commonjs",
   "version": "0.1.0"
