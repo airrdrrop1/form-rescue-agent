@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "playwright": "1.65.1"
+  },
+  "description": "Form Rescue Agent — menyelesaikan formulir multi-langkah yang tertunda dari profil terstruktur, pulih dari error validasi, dan berhenti aman di pembayaran/CAPTCHA. Agentware Hackathon 2026, track Browser Agent.",
+  "license": "MIT",
+  "name": "form-rescue-agent",
+  "scripts": {
+    "sandbox": "node sandbox/server.js",
+    "start": "node main.js",
+    "test": "node --test tests/"
+  },
+  "type": "commonjs",
+  "version": "0.1.0"
+}
