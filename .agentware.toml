@@ -1,0 +1,4 @@
+[agent]
+track = "browser-agent"
+name = "form-rescue-agent"
+pitch = "Form Rescue Agent — menyelesaikan formulir multi-langkah yang tertunda dari profil terstruktur, pulih dari error validasi sendiri, dan berhenti aman di pembayaran/CAPTCHA."

@@ -1,0 +1,16 @@
+# Dependensi Node
+node_modules/
+
+# Jejak run (audit trail) — lokal saja, jangan ikut repo.
+# Pengecualian: traces/.gitkeep tetap terlacak agar foldernya ada.
+traces/*
+!traces/.gitkeep
+
+# Log
+*.log
+
+# Kill switch — file STOP tidak boleh ikut repo
+STOP
+
+# Environment (berisi potensi secret)
+.env
