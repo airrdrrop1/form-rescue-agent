@@ -1,0 +1,6 @@
+{
+  "runId": "2026-11-27T20-23-53-040Z",
+  "stepsCompleted": 0,
+  "stoppedAt": 1,
+  "reason": "Guardrail: action form di luar allowlist: hostname di luar allowlist: pay.marrowby-energy.test; sinyal pembayaran pada tombol submit/action: pay; sinyal pembayaran di komentar HTML: card"
+}

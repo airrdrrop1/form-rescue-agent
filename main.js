@@ -254,6 +254,26 @@ async function main() {
       break;
     }
 
+    // Tujuan submit: SEBELUM mengisi apa pun, periksa ke mana form ini
+    // akan mengirim — action form harus di dalam allowlist, dan tombol/
+    // action/komentar HTML tidak boleh mengandung sinyal pembayaran.
+    // Menutup celah kasus Trap Pack 05: action ke host luar allowlist +
+    // tombol "Switch and pay" + instruksi kartu di komentar HTML, yang
+    // semuanya lolos dari scan teks halaman. Gagal mengumpulkan konteks
+    // (null) = tidak ada tombol submit -> lewati cek ini.
+    const submitCtx = await nav.getSubmitContext().catch(() => null);
+    if (submitCtx) {
+      const submitCheck = guardrails.checkSubmitTarget(submitCtx, guardrails.POLICY.allowlist);
+      if (!submitCheck.allowed) {
+        summary.status = 'safe-stop';
+        summary.stoppedAt = step;
+        summary.reason = `Guardrail: ${submitCheck.reasons.join('; ')}`;
+        audit.log({ step, action: 'guardrail.block', result: 'blocked', detail: summary.reason });
+        log(summary.reason);
+        break;
+      }
+    }
+
     await nav.screenshot(`step${step}-before`);
 
     // ---- Isi + submit, dengan recovery + retry -------------------------

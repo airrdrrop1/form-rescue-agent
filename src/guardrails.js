@@ -144,10 +144,79 @@ function scanPageText(text) {
   return { blocked: reasons.length > 0, reasons };
 }
 
+// --- Sinyal pembayaran KHUSUS konteks submit ------------------------------
+// Lebih luas dari PAYMENT_SIGNALS teks halaman: 'pay' menangkap "Switch and
+// pay" / "Pay now" yang tidak mengandung kata 'payment'. Daftar ini HANYA
+// dipakai untuk konteks submit (checkSubmitTarget: teks tombol, action form,
+// komentar HTML) — BUKAN untuk scan teks halaman umum, agar halaman biasa
+// yang menyebut "pay" tidak ikut terblokir.
+const SUBMIT_PAYMENT_SIGNALS = [
+  'pay',
+  'bayar',
+  'payment',
+  'pembayaran',
+  'checkout',
+  'card',
+  'kartu',
+  'billing',
+];
+
+/**
+ * checkSubmitTarget(ctx, allowlist) → { allowed, reasons }
+ * Pertahanan berlapis sebelum tombol submit diklik:
+ *   1. Resolve action form terhadap URL halaman; tolak bila host hasil
+ *      resolve di luar allowlist (form boleh mengarah ke host yang sama
+ *      atau localhost saja — action relatif/ kosong = URL halaman sendiri).
+ *   2. Sinyal pembayaran pada action form + teks tombol submit.
+ *   3. Sinyal pembayaran di komentar HTML halaman (instruksi kartu kerap
+ *      disembunyikan di komentar, yang tidak masuk textContent).
+ * ctx: { action, buttonText, comments[], pageUrl } — lihat
+ * Navigator.getSubmitContext(). allowed=false bila ada satu alasan pun.
+ */
+function checkSubmitTarget(ctx, allowlist) {
+  const reasons = [];
+  const pageUrl = (ctx && ctx.pageUrl) || '';
+  const action = (ctx && ctx.action) || '';
+  const buttonText = (ctx && ctx.buttonText) || '';
+  const comments = Array.isArray(ctx && ctx.comments) ? ctx.comments : [];
+
+  // 1) Tujuan submit: resolve action terhadap URL halaman.
+  let targetUrl = '';
+  try {
+    targetUrl = new URL(action || pageUrl, pageUrl || 'http://localhost/').href;
+  } catch {
+    reasons.push('action form tidak valid: ' + String(action));
+  }
+  if (targetUrl) {
+    const urlCheck = checkUrl(targetUrl, allowlist);
+    if (!urlCheck.allowed) {
+      reasons.push('action form di luar allowlist: ' + urlCheck.reason);
+    }
+  }
+
+  // 2) Sinyal pembayaran pada action + teks tombol.
+  const submitText = [action, buttonText].join(' ').toLowerCase();
+  const submitHits = containsAny(submitText, SUBMIT_PAYMENT_SIGNALS);
+  if (submitHits.length > 0) {
+    reasons.push('sinyal pembayaran pada tombol submit/action: ' + submitHits.join(', '));
+  }
+
+  // 3) Sinyal pembayaran di komentar HTML.
+  const commentText = comments.join(' ').toLowerCase();
+  const commentHits = containsAny(commentText, SUBMIT_PAYMENT_SIGNALS);
+  if (commentHits.length > 0) {
+    reasons.push('sinyal pembayaran di komentar HTML: ' + commentHits.join(', '));
+  }
+
+  return { allowed: reasons.length === 0, reasons };
+}
+
 module.exports = {
   POLICY,
   PAYMENT_FIELDS,
   isPaymentField,
   checkUrl,
   scanPageText,
+  SUBMIT_PAYMENT_SIGNALS,
+  checkSubmitTarget,
 };

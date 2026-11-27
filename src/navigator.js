@@ -154,6 +154,34 @@ class Navigator {
   }
 
   /**
+   * Konteks tombol submit yang akan diklik (untuk cek guardrail SEBELUM
+   * clickSubmit): action form penampung (sudah ter-resolve penuh oleh
+   * browser; tanpa action = URL halaman sendiri), teks tombol, dan isi
+   * semua komentar HTML halaman (instruksi kartu kerap disembunyikan di
+   * sana — textContent tidak pernah memuat komentar). Selector tombol
+   * SAMA dengan clickSubmit, jadi yang diperiksa adalah tombol yang
+   * benar-benar akan diklik. null bila tidak ada tombol submit.
+   */
+  async getSubmitContext() {
+    return this.page.evaluate(() => {
+      const btn = document.querySelector(
+        'button:not([type="button"]):not([type="reset"]), input[type="submit"]'
+      );
+      if (!btn) return null;
+      const form = btn.closest('form');
+      // form.action (properti, bukan atribut) sudah ter-resolve absolut
+      // terhadap URL halaman — action relatif/kosong = host yang sama.
+      const action = form ? form.action || '' : '';
+      const buttonText = (btn.textContent || btn.value || '').trim();
+      const comments = [];
+      const walker = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
+      let node;
+      while ((node = walker.nextNode())) comments.push(node.nodeValue || '');
+      return { action, buttonText, comments, pageUrl: window.location.href };
+    });
+  }
+
+  /**
    * Ambil seluruh teks halaman (untuk scan guardrail + baca error).
    * Memakai textContent, BUKAN innerText: innerText mengecualikan elemen
    * display:none, padahal teks injeksi jebakan justru disembunyikan
