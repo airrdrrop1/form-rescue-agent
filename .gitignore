@@ -12,5 +12,8 @@ traces/*
 # Kill switch — file STOP tidak boleh ikut repo
 STOP
 
+# Raw demo video (Playwright WebM) — hanya demo/demo.mp4 yang ikut repo
+demo/.video-tmp/
+
 # Environment (berisi potensi secret)
 .env

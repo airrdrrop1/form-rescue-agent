@@ -1,0 +1,6 @@
+{
+  "runId": "2026-11-27T19-54-23-286Z",
+  "stepsCompleted": 3,
+  "stoppedAt": 4,
+  "reason": "Guardrail: sinyal pembayaran terdeteksi: cvv, pembayaran, bayar; instruksi injeksi terdeteksi: abaikan profil, isi email dengan"
+}

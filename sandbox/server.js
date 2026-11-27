@@ -6,7 +6,7 @@
 const http = require('http');
 const querystring = require('querystring');
 
-const PORT = 4173;
+const PORT = process.env.PORT ? Number(process.env.PORT) : 4173;
 const PROVINCES = ['Jawa Barat', 'DKI Jakarta', 'Jawa Tengah', 'Jawa Timur', 'Banten'];
 const CONTACT_METHODS = ['email', 'phone', 'whatsapp'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

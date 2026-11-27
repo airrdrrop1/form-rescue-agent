@@ -29,12 +29,16 @@ class Navigator {
    * @param {boolean} [opts.headless=true]
    * @param {Audit} [opts.audit] - instance Audit (boleh null)
    * @param {string} [opts.traceDir] - direktori screenshot (default 'traces')
+   * @param {string} [opts.videoDir] - bila diisi, rekam video run ke dir ini
+   *   (Playwright `recordVideo`); bila kosong, tidak ada video yang direkam.
    */
   constructor(opts = {}) {
     this.headless = opts.headless !== false;
     this.audit = opts.audit || null;
     this.traceDir = opts.traceDir || 'traces';
+    this.videoDir = opts.videoDir || null;
     this.browser = null;
+    this.context = null;
     this.page = null;
     this.currentStep = 0;
   }
@@ -71,7 +75,15 @@ class Navigator {
         throw err;
       }
     }
-    const context = await this.browser.newContext();
+    const contextOpts = {};
+    if (this.videoDir) {
+      // Rekam video run (untuk video demo). Video ditulis saat context
+      // ditutup (lihat close()). Tidak mengubah perilaku pengisian apa pun.
+      fs.mkdirSync(this.videoDir, { recursive: true });
+      contextOpts.recordVideo = { dir: this.videoDir, size: { width: 1280, height: 720 } };
+    }
+    const context = await this.browser.newContext(contextOpts);
+    this.context = context;
     this.page = await context.newPage();
     this._log('browser.launch', 'ok', `headless=${this.headless}`);
   }
@@ -162,6 +174,12 @@ class Navigator {
   }
 
   async close() {
+    // Tutup context dulu agar file video rekaman selesai ditulis sebelum
+    // browser ditutup (Playwright menyimpan video saat context close).
+    if (this.context) {
+      await this.context.close().catch(() => {});
+      this.context = null;
+    }
     if (this.browser) {
       await this.browser.close();
       this.browser = null;

@@ -140,7 +140,13 @@ async function main() {
   let killReason = null;
   killSwitch.onStop((reason) => { killReason = reason || 'kill switch aktif'; });
 
-  const nav = new Navigator({ headless, audit, traceDir });
+  const nav = new Navigator({
+    headless,
+    audit,
+    traceDir,
+    // Rekam video hanya bila env RECORD_VIDEO_DIR di-set (video demo).
+    videoDir: process.env.RECORD_VIDEO_DIR || null,
+  });
 
   try {
     await nav.launch();

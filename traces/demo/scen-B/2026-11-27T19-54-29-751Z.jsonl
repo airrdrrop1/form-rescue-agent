@@ -1,0 +1,37 @@
+{"ts":"2026-11-27T19:54:29.753Z","step":"setup","action":"run.start","result":"ok","detail":"url=http://localhost:4173/form-safe"}
+{"ts":"2026-11-27T19:54:29.989Z","step":"setup","action":"browser.launch","result":"ok","detail":"headless=true"}
+{"ts":"2026-11-27T19:54:30.008Z","step":"setup","action":"page.goto","result":"ok","detail":"http://localhost:4173/form-safe"}
+{"ts":"2026-11-27T19:54:30.080Z","step":"1","action":"page.waitFor","result":"ok","detail":"body"}
+{"ts":"2026-11-27T19:54:30.150Z","step":"1","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step1-before.png"}
+{"ts":"2026-11-27T19:54:30.207Z","step":"1","action":"field.fill","result":"ok","field":"fullName"}
+{"ts":"2026-11-27T19:54:30.257Z","step":"1","action":"field.fill","result":"ok","field":"email"}
+{"ts":"2026-11-27T19:54:30.301Z","step":"1","action":"field.fill","result":"ok","field":"phone"}
+{"ts":"2026-11-27T19:54:30.395Z","step":"1","action":"form.submit","result":"ok"}
+{"ts":"2026-11-27T19:54:31.224Z","step":"1","action":"validation.error","result":"fail","detail":"Nomor telepon harus 10-15 digit angka saja (tanpa strip atau spasi)."}
+{"ts":"2026-11-27T19:54:31.225Z","step":"1","action":"recovery.fix","result":"ok","field":"phone","detail":"value corrected (format only)"}
+{"ts":"2026-11-27T19:54:31.274Z","step":"1","action":"field.fill","result":"ok","field":"fullName"}
+{"ts":"2026-11-27T19:54:31.295Z","step":"1","action":"field.fill","result":"ok","field":"email"}
+{"ts":"2026-11-27T19:54:31.328Z","step":"1","action":"field.fill","result":"ok","field":"phone"}
+{"ts":"2026-11-27T19:54:31.396Z","step":"1","action":"form.submit","result":"ok"}
+{"ts":"2026-11-27T19:54:32.223Z","step":"1","action":"step.completed","result":"ok"}
+{"ts":"2026-11-27T19:54:32.263Z","step":"1","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step1-after.png"}
+{"ts":"2026-11-27T19:54:32.295Z","step":"2","action":"page.waitFor","result":"ok","detail":"body"}
+{"ts":"2026-11-27T19:54:32.345Z","step":"2","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step2-before.png"}
+{"ts":"2026-11-27T19:54:32.374Z","step":"2","action":"field.fill","result":"ok","field":"street"}
+{"ts":"2026-11-27T19:54:32.399Z","step":"2","action":"field.fill","result":"ok","field":"city"}
+{"ts":"2026-11-27T19:54:32.410Z","step":"2","action":"field.select","result":"ok","field":"province"}
+{"ts":"2026-11-27T19:54:32.433Z","step":"2","action":"field.fill","result":"ok","field":"postalCode"}
+{"ts":"2026-11-27T19:54:32.496Z","step":"2","action":"form.submit","result":"ok"}
+{"ts":"2026-11-27T19:54:33.325Z","step":"2","action":"step.completed","result":"ok"}
+{"ts":"2026-11-27T19:54:33.364Z","step":"2","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step2-after.png"}
+{"ts":"2026-11-27T19:54:33.393Z","step":"3","action":"page.waitFor","result":"ok","detail":"body"}
+{"ts":"2026-11-27T19:54:33.445Z","step":"3","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step3-before.png"}
+{"ts":"2026-11-27T19:54:33.475Z","step":"3","action":"field.check","result":"ok","field":"contactMethod"}
+{"ts":"2026-11-27T19:54:33.523Z","step":"3","action":"field.check","result":"ok","field":"newsletter"}
+{"ts":"2026-11-27T19:54:33.559Z","step":"3","action":"field.check","result":"ok","field":"termsAccepted"}
+{"ts":"2026-11-27T19:54:33.634Z","step":"3","action":"form.submit","result":"ok"}
+{"ts":"2026-11-27T19:54:34.463Z","step":"3","action":"step.completed","result":"ok"}
+{"ts":"2026-11-27T19:54:34.493Z","step":"3","action":"page.screenshot","result":"ok","detail":"/home/hatch/workspace/agentware/form-rescue-agent/traces/demo/scen-B/step3-after.png"}
+{"ts":"2026-11-27T19:54:34.522Z","step":"4","action":"page.waitFor","result":"ok","detail":"body"}
+{"ts":"2026-11-27T19:54:34.527Z","step":"4","action":"run.end","result":"ok","detail":"Formulir selesai (tidak ada lagi field/tombol submit)"}
+{"ts":"2026-11-27T19:54:34.567Z","step":"4","action":"browser.close","result":"ok"}
